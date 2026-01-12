@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,12 @@
             --auto-green: #00b894;
         }
 
-        * { user-select: none; -webkit-user-select: none; outline: none; box-sizing: border-box; }
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -31,77 +37,378 @@
         }
 
         /* --- START SCREEN --- */
-        #start-screen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; }
-        .door-half { flex: 1; background: linear-gradient(180deg, #2c3e50 0%, #000000 100%); border: 20px solid #1a1a1a; display: flex; justify-content: center; align-items: center; position: relative; transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1); overflow: hidden; }
-        .hazard-strip { position: absolute; width: 100%; height: 15px; background: repeating-linear-gradient(45deg, #000, #000 10px, var(--hazard-yellow) 10px, var(--hazard-yellow) 20px); }
-        .door-top { border-bottom: none; flex-direction: column; }
-        .door-top .hazard-strip { bottom: 0; }
-        .door-bottom { border-top: none; }
-        .door-bottom .hazard-strip { top: 0; }
-        .start-label { text-align: center; z-index: 2; }
-        .start-label h1 { margin: 15px 0; font-size: 4.5rem; color: #fff; text-shadow: 0 0 15px var(--cyber-cyan); }
-        .power-btn { background: #111; color: var(--cyber-cyan); border: 4px solid var(--cyber-cyan); padding: 25px 70px; font-family: 'Orbitron', sans-serif; font-weight: 900; cursor: pointer; font-size: 2rem; animation: pulse-glow 2s infinite; }
-        .credit-tag { position: absolute; bottom: 30px; right: 40px; font-size: 0.7rem; color: var(--cyber-cyan); letter-spacing: 2px; opacity: 0.6; border-right: 3px solid var(--hazard-yellow); padding-right: 10px; }
-        .open-top { transform: translateY(-100%); }
-        .open-bottom { transform: translateY(100%); }
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
 
-        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 10px rgba(58, 227, 240, 0.2); } 50% { box-shadow: 0 0 30px rgba(58, 227, 240, 0.5); } }
+        .door-half {
+            flex: 1;
+            background: linear-gradient(180deg, #2c3e50 0%, #000000 100%);
+            border: 20px solid #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .hazard-strip {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: repeating-linear-gradient(45deg, #000, #000 10px, var(--hazard-yellow) 10px, var(--hazard-yellow) 20px);
+        }
+
+        .door-top {
+            border-bottom: none;
+            flex-direction: column;
+        }
+
+        .door-top .hazard-strip {
+            bottom: 0;
+        }
+
+        .door-bottom {
+            border-top: none;
+        }
+
+        .door-bottom .hazard-strip {
+            top: 0;
+        }
+
+        .start-label {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .start-label h1 {
+            margin: 15px 0;
+            font-size: 4.5rem;
+            color: #fff;
+            text-shadow: 0 0 15px var(--cyber-cyan);
+        }
+
+        .power-btn {
+            background: #111;
+            color: var(--cyber-cyan);
+            border: 4px solid var(--cyber-cyan);
+            padding: 25px 70px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 2rem;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .credit-tag {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 0.7rem;
+            color: var(--cyber-cyan);
+            letter-spacing: 2px;
+            opacity: 0.6;
+            border-right: 3px solid var(--hazard-yellow);
+            padding-right: 10px;
+        }
+
+        .open-top {
+            transform: translateY(-100%);
+        }
+
+        .open-bottom {
+            transform: translateY(100%);
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(58, 227, 240, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(58, 227, 240, 0.5);
+            }
+        }
 
         /* --- GAME CONSOLE --- */
         .console {
-            width: 1050px; height: 650px;
+            width: 1050px;
+            height: 650px;
             background-color: var(--panel);
             border: 15px solid var(--frame);
             border-radius: 12px;
             display: flex;
-            box-shadow: 0 50px 0 #000, 0 60px 50px rgba(0,0,0,0.6);
+            box-shadow: 0 50px 0 #000, 0 60px 50px rgba(0, 0, 0, 0.6);
             position: relative;
             font-family: 'Courier New', Courier, monospace;
         }
 
-        .input-section { flex: 1.2; padding: 30px; display: flex; flex-direction: column; align-items: center; border-right: 5px solid var(--frame); background: linear-gradient(145deg, #636e72, #2d3436); }
-        .gauge-wrapper { position: relative; width: 280px; height: 140px; background: #111; padding: 10px; border-radius: 150px 150px 10px 10px; border: 4px solid #1a1a1a; }
-        .gauge { width: 100%; height: 100%; background: var(--gauge-bg); border-radius: 140px 140px 0 0; position: relative; overflow: hidden; border-bottom: 5px solid #334155; }
-        
-        .tick { position: absolute; bottom: 0; left: 50%; width: 3px; height: 100%; background: transparent; transform-origin: bottom center; }
-        .tick::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 20px; background: #000; }
-        .tick.minor::after { height: 10px; width: 1px; background: #475569; }
+        .input-section {
+            flex: 1.2;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 5px solid var(--frame);
+            background: linear-gradient(145deg, #636e72, #2d3436);
+        }
 
-        .needle { position: absolute; bottom: -5px; left: calc(50% - 2.5px); width: 5px; height: 120px; background: var(--needle); transform-origin: bottom center; transform: rotate(-85deg); transition: transform 0.1s; z-index: 10; border-radius: 5px; }
-        
-        .lever-socket { width: 90px; height: 160px; background: #111; border-radius: 45px; position: relative; margin-top: 30px; border: 4px solid #3d4446; box-shadow: inset 0 0 20px #000; }
-        .lever { width: 46px; height: 110px; background: linear-gradient(#bdc3c7, #95a5a6); border-radius: 23px; position: absolute; left: 22px; top: 10px; cursor: pointer; box-shadow: 0 12px 0 #7f8c8d; transition: 0.1s; }
-        .lever:active { transform: translateY(20px); box-shadow: 0 4px 0 #7f8c8d; }
+        .gauge-wrapper {
+            position: relative;
+            width: 280px;
+            height: 140px;
+            background: #111;
+            padding: 10px;
+            border-radius: 150px 150px 10px 10px;
+            border: 4px solid #1a1a1a;
+        }
 
-        .module-section { width: 450px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: #4b5558; }
-        .readout-container { background: #000; padding: 15px; border: 4px solid #111; margin-bottom: 5px; }
-        .readout-val { color: var(--cyber-cyan); font-size: 2.5rem; text-align: right; text-shadow: 0 0 10px var(--cyber-cyan); }
-        
-        .scroll-area { flex: 1; overflow-y: auto; padding-right: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .scroll-area::-webkit-scrollbar { width: 8px; }
-        .scroll-area::-webkit-scrollbar-thumb { background: #2d3436; border-radius: 4px; }
+        .gauge {
+            width: 100%;
+            height: 100%;
+            background: var(--gauge-bg);
+            border-radius: 140px 140px 0 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #334155;
+        }
 
-        .upgrade-module { background: #b2bec3; border: 3px solid #2d3436; padding: 12px; display: grid; grid-template-columns: 1fr 100px; align-items: center; box-shadow: 4px 4px 0 #000; }
-        .upgrade-info strong { font-size: 0.85rem; display: block; text-transform: uppercase; color: #1e272e; }
-        .upgrade-info small { font-size: 0.7rem; color: #4b5563; font-weight: bold; }
-        
-        .type-tag { font-size: 0.55rem; padding: 2px 6px; color: white; border-radius: 3px; text-transform: uppercase; margin-bottom: 4px; display: inline-block; font-weight: 900; }
-        .tag-manual { background: var(--manual-blue); }
-        .tag-auto { background: var(--auto-green); }
+        .tick {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: transparent;
+            transform-origin: bottom center;
+        }
 
-        .buy-btn { background: #2d3436; color: white; border: 2px solid #000; padding: 10px; cursor: pointer; font-weight: bold; font-family: inherit; font-size: 0.9rem; }
-        .buy-btn:hover:not(:disabled) { background: var(--hazard-yellow); color: #000; }
-        .buy-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .tick::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 20px;
+            background: #000;
+        }
 
-        .achievement-side { width: 180px; background: #2d3436; border-right: 5px solid #111; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .ach-light { width: 100%; padding: 8px; background: #1e272e; border: 2px solid #444; font-size: 0.55rem; color: #444; text-align: center; font-weight: bold; }
-        .ach-light.unlocked { border-color: var(--hazard-yellow); color: var(--hazard-yellow); box-shadow: 0 0 8px rgba(241, 196, 15, 0.4); }
+        .tick.minor::after {
+            height: 10px;
+            width: 1px;
+            background: #475569;
+        }
 
-        .system-log { background: #1e272e; border: 2px solid #000; height: 60px; padding: 8px; font-size: 0.65rem; color: var(--cyber-cyan); display: flex; flex-direction: column-reverse; overflow: hidden; margin-top: 10px; }
-        .shake { animation: shake 0.1s linear infinite; }
-        @keyframes shake { 0% { transform: translate(1px, 1px); } 100% { transform: translate(-1px, -1px); } }
+        .needle {
+            position: absolute;
+            bottom: -5px;
+            left: calc(50% - 2.5px);
+            width: 5px;
+            height: 120px;
+            background: var(--needle);
+            transform-origin: bottom center;
+            transform: rotate(-85deg);
+            transition: transform 0.1s;
+            z-index: 10;
+            border-radius: 5px;
+        }
+
+        .lever-socket {
+            width: 90px;
+            height: 160px;
+            background: #111;
+            border-radius: 45px;
+            position: relative;
+            margin-top: 30px;
+            border: 4px solid #3d4446;
+            box-shadow: inset 0 0 20px #000;
+        }
+
+        .lever {
+            width: 46px;
+            height: 110px;
+            background: linear-gradient(#bdc3c7, #95a5a6);
+            border-radius: 23px;
+            position: absolute;
+            left: 22px;
+            top: 10px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #7f8c8d;
+            transition: 0.1s;
+        }
+
+        .lever:active {
+            transform: translateY(20px);
+            box-shadow: 0 4px 0 #7f8c8d;
+        }
+
+        .module-section {
+            width: 450px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #4b5558;
+        }
+
+        .readout-container {
+            background: #000;
+            padding: 15px;
+            border: 4px solid #111;
+            margin-bottom: 5px;
+        }
+
+        .readout-val {
+            color: var(--cyber-cyan);
+            font-size: 2.5rem;
+            text-align: right;
+            text-shadow: 0 0 10px var(--cyber-cyan);
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: #2d3436;
+            border-radius: 4px;
+        }
+
+        .upgrade-module {
+            background: #b2bec3;
+            border: 3px solid #2d3436;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr 100px;
+            align-items: center;
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        .upgrade-info strong {
+            font-size: 0.85rem;
+            display: block;
+            text-transform: uppercase;
+            color: #1e272e;
+        }
+
+        .upgrade-info small {
+            font-size: 0.7rem;
+            color: #4b5563;
+            font-weight: bold;
+        }
+
+        .type-tag {
+            font-size: 0.55rem;
+            padding: 2px 6px;
+            color: white;
+            border-radius: 3px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: inline-block;
+            font-weight: 900;
+        }
+
+        .tag-manual {
+            background: var(--manual-blue);
+        }
+
+        .tag-auto {
+            background: var(--auto-green);
+        }
+
+        .buy-btn {
+            background: #2d3436;
+            color: white;
+            border: 2px solid #000;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .buy-btn:hover:not(:disabled) {
+            background: var(--hazard-yellow);
+            color: #000;
+        }
+
+        .buy-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .achievement-side {
+            width: 180px;
+            background: #2d3436;
+            border-right: 5px solid #111;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ach-light {
+            width: 100%;
+            padding: 8px;
+            background: #1e272e;
+            border: 2px solid #444;
+            font-size: 0.55rem;
+            color: #444;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .ach-light.unlocked {
+            border-color: var(--hazard-yellow);
+            color: var(--hazard-yellow);
+            box-shadow: 0 0 8px rgba(241, 196, 15, 0.4);
+        }
+
+        .system-log {
+            background: #1e272e;
+            border: 2px solid #000;
+            height: 60px;
+            padding: 8px;
+            font-size: 0.65rem;
+            color: var(--cyber-cyan);
+            display: flex;
+            flex-direction: column-reverse;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .shake {
+            animation: shake 0.1s linear infinite;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translate(1px, 1px);
+            }
+
+            100% {
+                transform: translate(-1px, -1px);
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div id="start-screen">
@@ -139,23 +446,29 @@
             <div style="background:#111; color:var(--cyber-cyan); padding:10px; margin-top:20px; border:2px solid #333; font-size:0.9rem; width: 100%; text-align: center; border-radius: 4px;">
                 OUTPUT: <span id="per-sec-val">0</span> KW/S
             </div>
-            <div class="lever-socket"><div class="lever" onclick="pullLever()"></div></div>
+            <div class="lever-socket">
+                <div class="lever" onclick="pullLever()"></div>
+            </div>
         </div>
 
         <div class="module-section">
-            <div class="readout-container"><div class="readout-val" id="total">0000</div></div>
+            <div class="readout-container">
+                <div class="readout-val" id="total">0000</div>
+            </div>
             <div class="scroll-area" id="shop-container"></div>
-            <div class="system-log" id="log"><div>> WAITING...</div></div>
+            <div class="system-log" id="log">
+                <div>> WAITING...</div>
+            </div>
         </div>
     </div>
 
     <script>
         // --- AUDIO ENGINE ---
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
+        const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+
         function playSound(type) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
-            
+
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.connect(gain);
@@ -167,21 +480,24 @@
                 osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
                 gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-                osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
             } else if (type === 'buy') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(440, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.2);
                 gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2);
-                osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.2);
             } else if (type === 'door') {
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(60, audioCtx.currentTime);
                 osc.frequency.linearRampToValueAtTime(20, audioCtx.currentTime + 1);
                 gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1);
-                osc.start(); osc.stop(audioCtx.currentTime + 1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1);
             }
         }
 
@@ -190,20 +506,83 @@
         let tapPower = 1;
         let autoPower = 0;
 
-        const upgrades = [
-            { id: 'm1', name: 'Reinforced Grip', type: 'manual', power: 1, cost: 15, base: 15, desc: '+1 per click' },
-            { id: 'a1', name: 'Micro Battery', type: 'auto', power: 1, cost: 50, base: 50, desc: '+1 KW/s' },
-            { id: 'm2', name: 'Lead Weights', type: 'manual', power: 5, cost: 200, base: 200, desc: '+5 per click' },
-            { id: 'a2', name: 'Kinetic Spinner', type: 'auto', power: 6, cost: 600, base: 600, desc: '+6 KW/s' },
-            { id: 'm3', name: 'Pneumatic Ram', type: 'manual', power: 20, cost: 1500, base: 1500, desc: '+20 per click' },
-            { id: 'a3', name: 'Diesel Engine', type: 'auto', power: 25, cost: 4000, base: 4000, desc: '+25 KW/s' },
-            { id: 'm4', name: 'Titanium Rods', type: 'manual', power: 100, cost: 12000, base: 12000, desc: '+100 per click' },
-            { id: 'a4', name: 'Fusion Cell', type: 'auto', power: 150, cost: 30000, base: 30000, desc: '+150 KW/s' }
+        const upgrades = [{
+                id: 'm1',
+                name: 'Reinforced Grip',
+                type: 'manual',
+                power: 1,
+                cost: 15,
+                base: 15,
+                desc: '+1 per click'
+            },
+            {
+                id: 'a1',
+                name: 'Micro Battery',
+                type: 'auto',
+                power: 1,
+                cost: 50,
+                base: 50,
+                desc: '+1 KW/s'
+            },
+            {
+                id: 'm2',
+                name: 'Lead Weights',
+                type: 'manual',
+                power: 5,
+                cost: 200,
+                base: 200,
+                desc: '+5 per click'
+            },
+            {
+                id: 'a2',
+                name: 'Kinetic Spinner',
+                type: 'auto',
+                power: 6,
+                cost: 600,
+                base: 600,
+                desc: '+6 KW/s'
+            },
+            {
+                id: 'm3',
+                name: 'Pneumatic Ram',
+                type: 'manual',
+                power: 20,
+                cost: 1500,
+                base: 1500,
+                desc: '+20 per click'
+            },
+            {
+                id: 'a3',
+                name: 'Diesel Engine',
+                type: 'auto',
+                power: 25,
+                cost: 4000,
+                base: 4000,
+                desc: '+25 KW/s'
+            },
+            {
+                id: 'm4',
+                name: 'Titanium Rods',
+                type: 'manual',
+                power: 100,
+                cost: 12000,
+                base: 12000,
+                desc: '+100 per click'
+            },
+            {
+                id: 'a4',
+                name: 'Fusion Cell',
+                type: 'auto',
+                power: 150,
+                cost: 30000,
+                base: 30000,
+                desc: '+150 KW/s'
+            }
         ];
 
         function initGauge() {
             const face = document.getElementById('gauge-face');
-            for(let i = -90; i <= 90; i += 10) {
+            for (let i = -90; i <= 90; i += 10) {
                 const tick = document.createElement('div');
                 tick.className = (i % 30 === 0) ? 'tick' : 'tick minor';
                 tick.style.transform = `rotate(${i}deg)`;
@@ -216,7 +595,9 @@
             loadGame();
             document.getElementById('d-top').classList.add('open-top');
             document.getElementById('d-bottom').classList.add('open-bottom');
-            setTimeout(() => { document.getElementById('start-screen').style.display = 'none'; }, 1200);
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+            }, 1200);
             renderShop();
         }
 
@@ -226,8 +607,8 @@
             const needle = document.getElementById('needle');
             needle.style.transform = `rotate(${-85 + (Math.random() * 60)}deg)`;
             document.getElementById('vibration-target').classList.add('shake');
-            setTimeout(() => { 
-                needle.style.transform = `rotate(-85deg)`; 
+            setTimeout(() => {
+                needle.style.transform = `rotate(-85deg)`;
                 document.getElementById('vibration-target').classList.remove('shake');
             }, 100);
             updateUI();
@@ -268,7 +649,7 @@
         }
 
         function formatNum(n) {
-            if (n >= 1000) return (n/1000).toFixed(1) + 'k';
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
             return Math.floor(n);
         }
 
@@ -279,9 +660,9 @@
                 const btn = document.getElementById(`btn-${up.id}`);
                 if (btn) btn.disabled = score < up.cost;
             });
-            if(score > 50) document.getElementById('ach-1').classList.add('unlocked');
-            if(tapPower > 15) document.getElementById('ach-2').classList.add('unlocked');
-            if(autoPower > 15) document.getElementById('ach-3').classList.add('unlocked');
+            if (score > 50) document.getElementById('ach-1').classList.add('unlocked');
+            if (tapPower > 15) document.getElementById('ach-2').classList.add('unlocked');
+            if (autoPower > 15) document.getElementById('ach-3').classList.add('unlocked');
         }
 
         function log(msg) {
@@ -291,7 +672,12 @@
         }
 
         function saveGame() {
-            const data = { score, tapPower, autoPower, counts: upgrades.map(u => u.count || 0) };
+            const data = {
+                score,
+                tapPower,
+                autoPower,
+                counts: upgrades.map(u => u.count || 0)
+            };
             localStorage.setItem('powerSave_Wilson_Snd', JSON.stringify(data));
         }
 
@@ -299,7 +685,9 @@
             const saved = localStorage.getItem('powerSave_Wilson_Snd');
             if (saved) {
                 const data = JSON.parse(saved);
-                score = data.score; tapPower = data.tapPower; autoPower = data.autoPower;
+                score = data.score;
+                tapPower = data.tapPower;
+                autoPower = data.autoPower;
                 upgrades.forEach((u, i) => {
                     u.count = data.counts[i] || 0;
                     u.cost = Math.ceil(u.base * Math.pow(1.2, u.count));
@@ -307,12 +695,23 @@
             }
         }
 
-        function resetGame() { if(confirm("WIPE CORE?")) { localStorage.clear(); location.reload(); } }
+        function resetGame() {
+            if (confirm("WIPE CORE?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
 
-        setInterval(() => { if (autoPower > 0) { score += (autoPower / 10); updateUI(); } }, 100);
+        setInterval(() => {
+            if (autoPower > 0) {
+                score += (autoPower / 10);
+                updateUI();
+            }
+        }, 100);
 
         initGauge();
         renderShop();
     </script>
 </body>
+
 </html>
